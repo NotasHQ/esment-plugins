@@ -8,24 +8,25 @@ you can review, edit or delete it from Esment at any time.
 
 ## What the plugin contains
 
-- **MCP connector** — the remote Esment MCP server at
-  `https://mcp.esment.notas.ai/mcp`, authenticated with OAuth. You sign in to
-  your Esment account the first time Claude uses it.
-- **Skill `recall`** — tells Claude when to search your memory
-  (`search_context`, `get_context`) and when to save (`add_memory`), how to
-  correct a stored fact (`update_memory`, `forget_memory`), and to keep using
-  Claude's own memory alongside Esment.
+- **Connector** — the Esment remote MCP server, authenticated with OAuth. You
+  sign in to your Esment account the first time Claude uses it.
+- **Skill `recall`** — tells Claude when to search your memory before it
+  answers, when to save new facts, how to correct or forget a stored memory,
+  and to keep using Claude's own memory alongside Esment.
 
 ## What it sends and where
 
-The plugin runs no local code, hooks or scripts. Claude calls the Esment MCP
-server over HTTPS only when a tool is used: search queries go to the server to
-find matching memories, and facts you choose to share are stored in your Esment
-account. Nothing is sent to any other destination. See the [privacy policy](https://esment.notas.ai/privacy).
+The plugin runs no local code or scripts. Claude contacts the Esment server
+over an encrypted connection only when it uses a memory tool: search queries
+go to the server to find matching memories, and facts you choose to share are
+stored in your Esment account. Nothing is sent to any other destination.
+
+The privacy policy, terms of service, support and documentation links are on
+the plugin's listing page.
 
 ## Requirements
 
-An Esment account — sign up at https://esment.notas.ai.
+An Esment account. You can sign up from the links on the plugin's listing page.
 
 ## Example prompts
 
@@ -35,8 +36,8 @@ An Esment account — sign up at https://esment.notas.ai.
 
 ## Support
 
-https://github.com/NotasHQ/esment-plugins/issues
+Use the support link on the plugin's listing page.
 
 ## License
 
-MIT — see `LICENSE`.
+MIT.

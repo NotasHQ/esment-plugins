@@ -1,13 +1,13 @@
 {
   "name": "esment",
   "displayName": "Esment",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Esment memory — persistent, cross-assistant context. Recall what matters before Claude answers and save what you share, in the memory you own.",
   "author": {
     "name": "NotasAI",
-    "url": "https://esment.notas.ai/?utm_source=claude_plugin&utm_medium=plugin_manifest"
+    "url": "https://esment.notas.ai/"
   },
-  "homepage": "https://esment.notas.ai/?utm_source=claude_plugin&utm_medium=plugin_manifest",
+  "homepage": "https://esment.notas.ai/",
   "privacyPolicyUrl": "https://esment.notas.ai/privacy",
   "termsOfServiceUrl": "https://esment.notas.ai/terms",
   "supportUrl": "https://esment.notas.ai/support",

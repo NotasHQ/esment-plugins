@@ -70,7 +70,7 @@ connects to `https://mcp.esment.notas.ai/mcp` (OAuth). Built from
 `plugins/esment-cloud`:
 
 ```bash
-cd plugins/esment-cloud && zip -r ../esment-plugin-cloud.zip .claude-plugin plugin.json mcp.json skills
+cd plugins/esment-cloud && zip -r ../esment-plugin-cloud.zip .claude-plugin skills
 ```
 
 Then Claude Desktop → **Plugins → Upload plugin** (or the browser-equivalent
