@@ -11,8 +11,8 @@ you can review, edit or delete it from Esment at any time.
 - **Connector** — the Esment remote MCP server, authenticated with OAuth. You
   sign in to your Esment account the first time Claude uses it.
 - **Skill `recall`** — tells Claude when to search your memory before it
-  answers, when to save new facts, how to correct or forget a stored memory,
-  and to keep using Claude's own memory alongside Esment.
+  answers, when to save new facts, and how to correct or forget a stored
+  memory.
 
 ## What it sends and where
 
