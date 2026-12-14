@@ -14,7 +14,7 @@
     {
       "name": "esment-local",
       "source": "./plugins/esment",
-      "description": "Esment memory — local (stdio, requires /Applications/Esment.app)."
+      "description": "Esment memory — local (stdio, requires the Esment app for macOS)."
     }
   ]
 }

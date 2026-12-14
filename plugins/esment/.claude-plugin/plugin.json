@@ -1,10 +1,10 @@
 {
   "name": "esment-local",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.1",
   "description": "Esment memory — persistent, cross-assistant context.",
   "author": {
-    "name": "Esment",
-    "url": "https://esment.notas.ai/?utm_source=claude_plugin&utm_medium=plugin_manifest"
+    "name": "NotasAI",
+    "url": "https://esment.notas.ai/"
   },
   "mcpServers": {
     "esment": {

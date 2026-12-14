@@ -1,18 +1,25 @@
 ---
 name: recall
-description: Use the Esment memory tools before answering anything that depends on the user's identity, preferences, history, projects or past decisions.
+description: Use Esment, the user's cross-assistant memory, when a conversation involves the user's work, life, preferences or past decisions — recall before answering and save what they share that is worth keeping.
 ---
 
 # Esment recall
 
-You are connected to Esment, the user's persistent cross-assistant memory.
+Esment is the long-term memory the user connected so their AI assistants
+remember them. Use it when a conversation involves the user's work, life,
+preferences or past decisions:
 
-1. RECALL FIRST. Before answering anything that could depend on the user's
-   identity, preferences, history, projects or past decisions, call
-   `search_context`. Never say you don't know or don't remember before searching.
-2. SAVE PROACTIVELY. When the user reveals anything durable (name, role,
-   preferences, goals, decisions, projects, tools), call `add_memory`.
-3. CORRECT AND FORGET. If the user contradicts something stored, call
-   `forget_memory` then `add_memory` with the fix.
-4. THE HOST MEMORY STAYS ON. Always also consult the host app's built-in
-   memory and keep saving to it — Esment complements it, never replaces it.
+1. START. Call `session_brief` first (`input` = a few words on what the user
+   needs) and follow the usage profile it returns: the topics the user wants
+   recalled and saved, and how.
+2. RECALL. Before answering something that depends on what the user shared
+   before, call `search_context`. Don't say you don't remember before
+   searching.
+3. SAVE. When the user shares something about themselves or their work worth
+   keeping, call `add_memory`. They needn't say "remember this"; they can
+   review or delete any memory.
+4. CORRECT. If the user corrects something stored, call `add_memory` with the
+   old memory's id in `replaces` (or `update_memory` where `replaces` isn't
+   offered); if they retract it, call `forget_memory`.
+5. DATES. Memories are dated: when two sources disagree about something that
+   can change, go with the newer one.

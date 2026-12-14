@@ -10,7 +10,7 @@ esment-plugins/
 ├── .claude-plugin/
 │   └── marketplace.json   # Claude marketplace index (git source)
 ├── plugins/
-│   ├── esment/            # LOCAL flavor — stdio MCP, hooks, skills, Claude manifest
+│   ├── esment/            # LOCAL flavor — stdio MCP, skills, Claude manifest
 │   └── esment-cloud/      # CLOUD flavor — remote MCP URL + OAuth, Claude manifest
 └── README.md
 ```
@@ -22,7 +22,7 @@ esment-plugins/
 | MCP server | stdio, runs `esment-mcp` on your machine | `https://mcp.esment.notas.ai/mcp` + OAuth |
 | Where the memory lives | **your disk** (`~/.esment`) | the Esment cloud |
 | Used by | ChatGPT/Codex desktop, Claude Code, Claude Desktop, Cursor | ChatGPT web, Perplexity, any URL-based client |
-| Hooks (deterministic injection) | bundled | — |
+| Hooks (deterministic injection) | installed by the Esment app, not in this folder | — |
 
 The flavor is chosen at **install time**. The local flavor carries no
 per-user path: `esment-mcp` and `esment-cli hook …` find your config on their
@@ -105,8 +105,10 @@ developer mode): register the MCP connection in `chatgpt.com/plugins` (URL
   (`/Applications/Esment.app/...`), never a config path: the binaries resolve
   `$ESMENT_CONFIG` → `~/.esment/config.toml` themselves, and never a
   `config.toml` in the assistant's working directory (that one belongs to your
-  project). Regenerate with `esment plugin export --variant local` — without
-  `--config`, which would bake that path back in.
+  project). Regenerate with `esment plugin export --variant local --for
+  directory` — without `--config`, which would bake that path back in. The
+  directory package carries no hooks: the Esment app's Connections card
+  installs the Mac package (`--for mac`) with them.
 - Both flavors ship `.claude-plugin/plugin.json` with the MCP server inline
   (camelCase `mcpServers`) — the shape `claude plugin validate` accepts.
 - License: MIT. Icon: the Esment brand icon.
@@ -114,8 +116,9 @@ developer mode): register the MCP connection in `chatgpt.com/plugins` (URL
 ## Claude directory
 
 The directory takes **one plugin folder per submission**, and the remote MCP
-server goes in as its **own MCP connector** submission. Submit
-`plugins/esment-cloud` (plugin name `esment`) as the plugin bundle and
-`https://mcp.esment.notas.ai/mcp` as the connector, then pair them in the
-developer portal. The local flavor is not submitted: it runs a binary outside
-its plugin folder, which the directory does not accept.
+server goes in as its **own MCP connector** submission. Two plugin
+submissions: `plugins/esment-cloud` (plugin name `esment`, paired with the
+connector `https://mcp.esment.notas.ai/mcp` in the developer portal) and
+`plugins/esment` (plugin name `esment-local`, which needs the Esment app for
+macOS). The automated review refused the local flavor's earlier version, which
+ran hooks on every prompt; the directory package carries none.
