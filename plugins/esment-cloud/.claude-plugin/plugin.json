@@ -1,13 +1,14 @@
 {
   "name": "esment",
   "displayName": "Esment",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Esment memory — persistent, cross-assistant context. Recall what matters before Claude answers and save what you share, in the memory you own.",
   "author": {
     "name": "NotasAI",
     "url": "https://esment.notas.ai/"
   },
   "homepage": "https://esment.notas.ai/",
+  "privacyPolicyUrl": "https://esment.notas.ai/privacy",
   "repository": "https://github.com/NotasHQ/esment-plugins",
   "license": "MIT",
   "keywords": [
